@@ -49,6 +49,7 @@ CREATE TABLE incidents (
     device_id BIGINT NOT NULL,
     severity VARCHAR(20) NOT NULL,
     description TEXT,
+    impact_count INTEGER NOT NULL DEFAULT 0,
     status VARCHAR(20) NOT NULL DEFAULT 'OPEN',
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     resolved_at TIMESTAMP,
