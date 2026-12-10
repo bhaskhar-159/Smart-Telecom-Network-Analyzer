@@ -1,37 +1,35 @@
 
-from database.connection import get_connection
+from services.network_service import load_network
 
 
 def main():
-    connection = get_connection()
 
-    if connection is None:
-        print("Unable to connect to the database.")
+    print("SMART TELECOM NETWORK ANALYZER")
+    print("================================")
+
+    devices, links, graph = load_network()
+
+    if devices is None:
+        print("Unable to load network. Check the database connection.")
         return
 
-    try:
-        with connection.cursor() as cursor:
+    print("\nDEVICES")
+    print("-------")
 
-            # Execute SQL query from Python
-            cursor.execute(
-                "SELECT device_id, device_name, device_type, status FROM devices"
-            )
+    for device in devices:
+        print(device)
 
-            # Retrieve records
-            devices = cursor.fetchall()
+    print("\nTOTAL DEVICES:", len(devices))
+    print("TOTAL LINKS:", len(links))
 
-            print("\nNetwork Devices")
-            print("-----------------------------")
+    # Create a mapping of device IDs to device names
+    device_names = {
+        device.device_id: device.device_name
+        for device in devices
+    }
 
-            for device in devices:
-                print(device)
-
-    except Exception as error:
-        print("Query execution failed:", error)
-
-    finally:
-        connection.close()
-        print("\nDatabase connection closed.")
+    # Display the network topology
+    graph.display_graph(device_names)
 
 
 if __name__ == "__main__":
